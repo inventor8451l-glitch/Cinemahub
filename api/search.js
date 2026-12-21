@@ -3,16 +3,17 @@ module.exports = async function handler(req, res) {
   const token = process.env.TMDB_API_READ_ACCESS_TOKEN;
   if (!token) return res.status(500).json({ error: 'TMDB is not configured on the server.' });
   const query = String(req.query.q || '').trim();
+  const page = Math.max(1, Math.min(500, Number.parseInt(req.query.page || '1', 10) || 1));
   const headers = { Authorization: 'Bearer ' + token, Accept: 'application/json' };
   const base = 'https://api.themoviedb.org/3';
   try {
     const endpoint = query
-      ? base + '/search/movie?include_adult=false&language=en-US&page=1&query=' + encodeURIComponent(query)
-      : base + '/trending/movie/week?language=en-US';
+      ? base + '/search/movie?include_adult=false&language=en-US&page=' + page + '&query=' + encodeURIComponent(query)
+      : base + '/trending/movie/week?language=en-US&page=' + page;
     const response = await fetch(endpoint, { headers });
     if (!response.ok) throw new Error('TMDB search returned ' + response.status);
     const data = await response.json();
-    const results = (data.results || []).filter(m => m.poster_path).slice(0, 16);
+    const results = (data.results || []).filter(m => m.poster_path).slice(0, 20);
     const movies = await Promise.all(results.map(async movie => {
       let details = {};
       try {
@@ -37,7 +38,7 @@ module.exports = async function handler(req, res) {
         tag: query ? 'SEARCH RESULT' : 'TRENDING'
       };
     }));
-    return res.status(200).json({ results: movies, total: data.total_results || movies.length });
+    return res.status(200).json({ results: movies, total: data.total_results || movies.length, page: data.page || page, total_pages: data.total_pages || 1, has_more: (data.page || page) < (data.total_pages || 1) });
   } catch (error) {
     return res.status(502).json({ error: 'Movie search is temporarily unavailable. Please try again.' });
   }

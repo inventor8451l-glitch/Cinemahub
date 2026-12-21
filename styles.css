@@ -21,3 +21,16 @@ body{background:radial-gradient(ellipse at 50% -20%,#1b2a35 0%,#101922 38%,#080d
 .search-page h2,.watchlist-page h2{font:700 clamp(30px,6vw,48px) "Space Grotesk";letter-spacing:-1.8px;margin:0 0 22px}.search-page-box{width:100%;height:58px;border-radius:9px}.search-page-box button{height:42px;border-radius:7px;background:linear-gradient(120deg,#c49a5e,#537f91);color:#071018}.search-hint{font-size:11px;color:#91a1aa;margin:13px 0 25px}
 .search-results,.watchlist-results{display:flex;flex-direction:column;gap:13px}.result-row{display:grid;grid-template-columns:76px 1fr auto;gap:15px;align-items:center;padding:11px;border:1px solid #b6cbd21c;border-radius:12px;background:linear-gradient(110deg,#a9c3d00d,#ffffff05);transition:.2s}.result-row:hover{border-color:#d6ad6b70;background:#ffffff0c}.result-row img{width:76px;height:105px;object-fit:cover;border-radius:7px;background:#18232d}.result-copy{min-width:0}.result-copy h3{font:600 15px "Space Grotesk";margin:0 0 6px}.result-copy p{margin:0;color:#9eabb2;font-size:10px;line-height:1.6}.result-rating{color:#e5bd7b;font-size:10px;margin-top:7px}.result-actions{display:flex;flex-direction:column;gap:7px}.small-action{border:1px solid #c3d1d633;border-radius:22px;background:#ffffff0c;color:#edf1f2;padding:8px 11px;font-size:9px;white-space:nowrap}.small-action:hover{border-color:#d9b16d;background:#d9b16d20}.search-empty{padding:35px 15px;text-align:center;border:1px dashed #c3d1d633;border-radius:12px;color:#a9b5bb;font-size:12px}
 @media(max-width:520px){.search-page,.watchlist-page{padding-top:24px}.result-row{grid-template-columns:62px 1fr;gap:11px}.result-row img{width:62px;height:88px}.result-actions{grid-column:2;flex-direction:row;flex-wrap:wrap}.result-copy h3{font-size:13px}.result-copy p{font-size:9px}}
+
+/* Catalogue layout: a proper vertically scrolling film library */
+.movie-rail{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:unset;gap:16px;overflow:visible;padding:4px 2px 22px;scroll-snap-type:none}
+.movie-card{min-width:0}
+.load-more{display:block;margin:8px auto 35px;padding:13px 25px;border:1px solid rgba(214,177,111,.48);border-radius:28px;background:linear-gradient(120deg,rgba(194,148,80,.2),rgba(75,119,137,.2));color:#e9d2a8;font-size:11px;font-weight:700;box-shadow:inset 0 1px #ffffff25,0 5px 22px #0003;transition:transform .2s,background .2s}
+.load-more:hover:not(:disabled){transform:translateY(-2px);background:linear-gradient(120deg,rgba(194,148,80,.32),rgba(75,119,137,.32))}
+.load-more:disabled{opacity:.55;cursor:wait}
+.search-page,.watchlist-page{display:block;min-height:65vh}
+.search-page.hidden,.watchlist-page.hidden{display:none!important}
+#home.hidden{display:none!important}
+@media(min-width:540px){.movie-rail{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(min-width:820px){.movie-rail{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+@media(min-width:1120px){.movie-rail{grid-template-columns:repeat(5,minmax(0,1fr))}}

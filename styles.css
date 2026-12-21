@@ -98,3 +98,8 @@ h1,h2,h3,.wordmark,.drawer-brand,.result-copy h3{font-family:"Sora",sans-serif}
 .toast{border-color:rgba(110,200,195,.4);background:rgba(10,29,35,.96)}
 .drawer-close:hover{border-color:#6fcac4;background:rgba(75,157,157,.18)}
 @media(max-width:520px){.menu-drawer{padding-left:21px;padding-right:21px}.wordmark{font-size:17px;letter-spacing:2.5px}.support-link{min-height:60px!important}}
+
+.menu-drawer>p.drawer-kicker{margin:0 0 12px;color:#83b9b7;font:700 8px "Inter";letter-spacing:2px}
+.nav-item{position:relative}
+.nav-item .nav-count{position:absolute;top:4px;right:5px;min-width:17px;height:17px;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(177,229,222,.55);border-radius:20px;background:rgba(25,97,103,.94);color:#f2ffff;font:700 8px "Inter";line-height:1;opacity:1;max-height:none;filter:none}
+.nav-item.selected .nav-count{background:#82d8ce;color:#092025;border-color:#c4f2e9;filter:none}

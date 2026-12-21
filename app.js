@@ -13,7 +13,7 @@ const films=[
 const grid=document.getElementById('movieGrid'),input=document.getElementById('searchInput'),empty=document.getElementById('emptyState');let activeFilter='All',query='';
 function render(){const list=films.filter(f=>(activeFilter==='All'||f.genre===activeFilter)&&(!query||[f.title,f.genre,String(f.year),f.description].join(' ').toLowerCase().includes(query.toLowerCase())));grid.innerHTML=list.map(f=>`<article class="movie-card" tabindex="0" role="button" data-open="${f.id}" aria-label="View ${f.title}"><div class="poster-wrap"><img src="${f.poster}" alt="${f.title} poster" loading="lazy" onerror="this.style.opacity='.12'"><span class="poster-badge">${f.tag}</span><div class="poster-overlay"><span class="poster-play">▶</span></div></div><div class="movie-info"><div class="movie-title">${f.title}</div><div class="movie-sub"><span>${f.year} · ${f.genre}</span><span>★ ${f.rating}</span></div></div></article>`).join('');empty.classList.toggle('hidden',list.length!==0);grid.classList.toggle('hidden',list.length===0);grid.querySelectorAll('[data-open]').forEach(el=>{el.addEventListener('click',()=>openFilm(el.dataset.open));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFilm(el.dataset.open)}})});}
 function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2600)}
-function openFilm(id){const f=films.find(x=>x.id===id);if(!f)return;document.getElementById('modalTitle').textContent=f.title;document.getElementById('modalGenre').textContent=f.genre.toUpperCase();document.getElementById('modalMeta').textContent=f.year+'  ·  '+f.runtime+'  ·  ★ '+f.rating;document.getElementById('modalDescription').textContent=f.description;document.getElementById('modalArt').style.backgroundImage='url("'+f.poster+'")';document.getElementById('modalTrailer').onclick=()=>openTrailer(f.trailer);document.getElementById('modalDownload').onclick=()=>toast('Download search integration will be connected in the next stage.');document.getElementById('movieModal').classList.remove('hidden');document.body.style.overflow='hidden'}
+function openFilm(id){const f=films.find(x=>x.id===id);if(!f)return;document.getElementById('modalTitle').textContent=f.title;document.getElementById('modalGenre').textContent=f.genre.toUpperCase();document.getElementById('modalMeta').textContent=f.year+'  ·  '+f.runtime+'  ·  ★ '+f.rating;document.getElementById('modalDescription').textContent=f.description;document.getElementById('modalArt').style.backgroundImage='url("'+f.poster+'")';document.getElementById('modalTrailer').onclick=()=>openTrailer(f.trailer);document.getElementById('modalDownload').onclick=()=>openOmniSave(f.title);document.getElementById('movieModal').classList.remove('hidden');document.body.style.overflow='hidden'}
 function closeModal(id){document.getElementById(id).classList.add('hidden');if(document.querySelectorAll('.modal-backdrop:not(.hidden)').length===0)document.body.style.overflow=''}
 function openTrailer(video){const frame=document.getElementById('trailerFrame');frame.src='https://www.youtube.com/embed/'+video+'?autoplay=1&rel=0&playsinline=1&enablejsapi=1';document.getElementById('youtubeFallback').href='https://www.youtube.com/watch?v='+video;document.getElementById('trailerModal').classList.remove('hidden');document.body.style.overflow='hidden'}
 document.querySelectorAll('.modal-close').forEach(b=>b.addEventListener('click',()=>{const modal=b.closest('.modal-backdrop');if(modal.id==='trailerModal')document.getElementById('trailerFrame').src='';closeModal(modal.id)}));
@@ -38,3 +38,13 @@ document.querySelectorAll('.movie-card').forEach(card => {
   card.addEventListener('focus', () => card.classList.add('focused'));
   card.addEventListener('blur', () => card.classList.remove('focused'));
 });
+
+function openOmniSave(title){
+  const url='https://videodownloader.site/';
+  const opened=window.open(url,'_blank','noopener,noreferrer');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(title).then(()=>toast('OmniSave opened. Paste “'+title+'” into its search field.')).catch(()=>toast('OmniSave opened. Search for “'+title+'” there.'));
+  } else {
+    toast('OmniSave opened. Search for “'+title+'” there.');
+  }
+}

@@ -27,7 +27,24 @@ document.querySelectorAll('.modal-close').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('.genre-chip').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('.genre-chip').forEach(x=>x.classList.toggle('active',x===b));render()}));
 $('searchForm').addEventListener('submit',e=>{e.preventDefault();runSearch($('searchInput').value)});$('searchToggle').onclick=()=>showPage('search');$('navSearch').onclick=()=>showPage('search');$('navWatchlist').onclick=()=>showPage('watchlist');$('navHome').onclick=e=>{e.preventDefault();showPage('home')};$('closeSearch').onclick=()=>showPage('home');$('closeWatchlist').onclick=()=>showPage('home');$('seeAll').onclick=()=>{activeFilter='All';document.querySelectorAll('.genre-chip').forEach(x=>x.classList.toggle('active',x.dataset.filter==='All'));render();$('trending').scrollIntoView({behavior:'smooth'})};$('loadMore').onclick=loadMore;
 $('modalSave').onclick=()=>{toggleWatchlist(window.currentFilm);updateSaveButtons()};
-function openOmniSave(title){const target='https://videodownloader.site/?q='+encodeURIComponent(title);const opened=window.open(target,'_blank','noopener,noreferrer');if(!opened){toast('Allow pop-ups to open OmniSave for '+title+'.');return}toast('Opening OmniSave for “'+title+'”.')}
+async function openOmniSave(title){
+  const cleanTitle=String(title||'').trim();
+  if(!cleanTitle){toast('Movie title is missing.');return}
+  const target=new URL('https://videodownloader.site/');
+  target.searchParams.set('q',cleanTitle);
+  const tab=window.open(target.toString(),'_blank');
+  if(!tab){
+    try{await navigator.clipboard.writeText(cleanTitle)}catch(_){}
+    toast('Allow pop-ups to open OmniSave. The movie title is ready to paste.');
+    return;
+  }
+  try{
+    await navigator.clipboard.writeText(cleanTitle);
+    toast('OmniSave opened. Movie title copied — paste it if the search box is not prefilled.');
+  }catch(_){
+    toast('OmniSave opened. If the title is not prefilled, copy “'+cleanTitle+'” and paste it into search.');
+  }
+}
 function closeDrawer(){$('menuDrawer').classList.remove('open');$('drawerShade').classList.remove('open')}
 $('menuButton').onclick=()=>{$('menuDrawer').classList.add('open');$('drawerShade').classList.add('open')};$('drawerClose').onclick=closeDrawer;$('drawerShade').onclick=closeDrawer;document.querySelectorAll('.menu-drawer a[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const page=a.dataset.page;closeDrawer();showPage('home');if(page==='trending')setTimeout(()=>$('trending').scrollIntoView({behavior:'smooth'}),80)}));
 $('drawerSearch').onclick=()=>{closeDrawer();showPage('search')};

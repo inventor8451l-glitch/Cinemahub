@@ -88,3 +88,7 @@ body:before{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opac
 .detail-modal{grid-template-columns:1fr}.modal-art{min-height:205px;max-height:205px}.modal-body{padding:24px 20px}.modal-actions{flex-direction:row}.modal-actions>*{flex:1}
 }
 @media(prefers-reduced-motion:reduce){.ambient,.hero-image{animation:none!important}.movie-card,.editorial-band,.genre-card,.section-topline,.search-box{animation:none!important}}
+
+.youtube-fallback{display:block;text-align:center;margin:12px auto 0;color:#d9b18d;text-decoration:none;font-size:11px;letter-spacing:.2px;transition:color .2s}
+.youtube-fallback:hover{color:#fff}
+@media(max-width:640px){.youtube-fallback{font-size:10px}}

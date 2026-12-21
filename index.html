@@ -1,89 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090c">
-  <meta name="description" content="Cinam Hub — discover films, explore cinema and watch official trailers.">
-  <title>Cinam Hub — Find your next film</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d"><meta name="description" content="Cinam Hub — discover films, explore stories and watch official trailers.">
+<title>Cinam Hub — Cinema, discovered.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Cinam Hub home"><span class="brand-mark">C</span><span>CINAM<span class="brand-light">HUB</span></span></a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="#home">Discover</a>
-      <a class="nav-link" href="#trending">Movies</a>
-      <a class="nav-link" href="#collections">Collections</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-button search-toggle" aria-label="Focus search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
-      <button class="profile-button" aria-label="Your profile">B</button>
-    </div>
-  </header>
-
-  <main id="home">
-    <section class="hero" aria-label="Featured film">
-      <div class="hero-image"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <div class="eyebrow"><span class="eyebrow-line"></span> THE CINAM SPOTLIGHT <span class="eyebrow-dot"></span> FEATURED FILM</div>
-        <div class="hero-kicker">A FILM BY CHRISTOPHER NOLAN</div>
-        <h1>Interstellar<span class="title-period">.</span></h1>
-        <p class="hero-copy">Mankind was born on Earth. It was never meant to die here.</p>
-        <div class="film-meta"><span>2014</span><i></i><span>2h 49m</span><i></i><span>Adventure · Sci-Fi</span><i></i><span class="rating">★ 8.7</span></div>
-        <div class="hero-buttons">
-          <button class="primary-button" data-open="interstellar"><svg viewBox="0 0 24 24"><path d="m9 5 10 7-10 7z"/></svg> Explore film</button>
-          <button class="glass-button" data-trailer="zSWdZVtXT7E"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg> Watch trailer</button>
-        </div>
-      </div>
-      <div class="hero-index"><span>01</span><span class="index-rule"></span><span>04</span></div>
-      <div class="hero-caption">BEYOND THE KNOWN UNIVERSE</div>
-    </section>
-
-    <section class="search-section" id="search">
-      <div class="section-heading"><div><span class="section-label">YOUR NEXT OBSESSION</span><h2>Find something <em>remarkable.</em></h2></div><span class="heading-note">A universe of stories, one search away.</span></div>
-      <form class="search-box" id="searchForm">
-        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-        <input id="searchInput" type="search" autocomplete="off" placeholder="Search films, series, genres..." aria-label="Search films">
-        <kbd>ENTER ↵</kbd>
-      </form>
-      <div class="quick-filters"><span>Explore:</span><button class="filter-chip selected" data-filter="All">All films</button><button class="filter-chip" data-filter="Sci-Fi">Sci-Fi</button><button class="filter-chip" data-filter="Drama">Drama</button><button class="filter-chip" data-filter="Action">Action</button><button class="filter-chip" data-filter="Thriller">Thriller</button><button class="filter-chip" data-filter="Animation">Animation</button></div>
-    </section>
-
-    <section class="content-section" id="trending">
-      <div class="section-topline"><div><span class="section-label">CURATED FOR YOU</span><h2>Now in the <em>spotlight</em></h2></div><a class="text-link" href="#all-films">Explore all films <span>↗</span></a></div>
-      <div class="movie-grid" id="movieGrid"></div>
-      <div class="empty-state hidden" id="emptyState"><span>Nothing found just yet.</span><p>Try another title or explore a different genre.</p></div>
-    </section>
-
-    <section class="editorial-band" id="collections">
-      <div class="editorial-copy"><span class="section-label">THE ART OF THE STORY</span><h2>Not just movies.<br><em>Worlds to get lost in.</em></h2><p>From the quiet brilliance of independent cinema to stories that stay with you long after the credits, find your next unforgettable watch.</p><a href="#trending" class="editorial-link">Explore the collection <span>→</span></a></div>
-      <div class="editorial-art"><img src="https://image.tmdb.org/t/p/w780/7RyHsO4yDXtBv1zUU3mMvJ4ND7z.jpg" alt="Cinematic ensemble film artwork" loading="lazy"><div class="art-glass"><span>THE CINAM COLLECTION</span><strong>Stories worth<br>staying for.</strong></div></div>
-    </section>
-
-    <section class="content-section more-section" id="all-films">
-      <div class="section-topline"><div><span class="section-label">A LITTLE OF EVERYTHING</span><h2>Choose your <em>world.</em></h2></div><span class="heading-note">Handpicked starting points.</span></div>
-      <div class="genre-grid">
-        <button class="genre-card genre-scifi" data-filter="Sci-Fi"><span>01 / THE UNKNOWN</span><strong>Science<br>Fiction</strong><b>Explore ↗</b></button>
-        <button class="genre-card genre-drama" data-filter="Drama"><span>02 / HUMAN STORIES</span><strong>Drama</strong><b>Explore ↗</b></button>
-        <button class="genre-card genre-action" data-filter="Action"><span>03 / FULL THROTTLE</span><strong>Action</strong><b>Explore ↗</b></button>
-        <button class="genre-card genre-thriller" data-filter="Thriller"><span>04 / EDGE OF YOUR SEAT</span><strong>Thriller</strong><b>Explore ↗</b></button>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>CINAM<span class="brand-light">HUB</span></span></a><span>Good stories deserve a good home.</span><span>© 2026 CINAM HUB</span></footer>
-
-  <div class="modal-backdrop hidden" id="movieModal" role="dialog" aria-modal="true" aria-label="Movie details">
-    <div class="detail-modal"><button class="modal-close" aria-label="Close">×</button><div class="modal-art" id="modalArt"></div><div class="modal-body"><span class="section-label" id="modalGenre"></span><h2 id="modalTitle"></h2><div class="modal-meta" id="modalMeta"></div><p id="modalDescription"></p><div class="modal-actions"><button class="primary-button" id="modalTrailer"><svg viewBox="0 0 24 24"><path d="m9 5 10 7-10 7z"/></svg> Watch trailer</button><button class="glass-button" id="modalDownload">Find on OmniSave ↗</button></div><p class="modal-note">OmniSave opens separately. Search the copied title there; only download films you are authorised to save.</p></div></div>
-  </div>
-  <div class="modal-backdrop hidden" id="trailerModal" role="dialog" aria-modal="true" aria-label="Movie trailer"><div class="trailer-dialog"><button class="modal-close trailer-close" aria-label="Close">×</button><div class="video-wrap"><iframe id="trailerFrame" title="YouTube movie trailer" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="youtube-fallback" id="youtubeFallback" href="#" target="_blank" rel="noopener">Having trouble playing? Open trailer on YouTube ↗</a></div></div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<div class="noise" aria-hidden="true"></div><div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+<a class="brand" href="#home" aria-label="Cinam Hub home"><span class="brand-symbol">C<span>.</span></span><span class="brand-name">CINAM<span>HUB</span></span></a>
+<nav class="main-nav" aria-label="Main navigation"><a class="active" href="#home">Discover</a><a href="#trending">Explore films</a><a href="#collections">The journal</a></nav>
+<div class="header-actions"><button class="icon-button search-toggle" aria-label="Go to search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><a class="header-cta" href="#search">Find a film <span>↗</span></a></div>
+</header>
+<main id="home">
+<section class="hero" aria-label="Featured movie">
+<div class="hero-backdrop" id="heroBackdrop"></div><div class="hero-vignette"></div><div class="hero-gridline"></div>
+<div class="hero-inner"><div class="hero-overline"><span class="live-dot"></span> THE CINAM PREMIERE <span class="overline-divider"></span><span id="heroIndex">FEATURED FILM</span></div>
+<div class="hero-copy"><p class="hero-director" id="heroGenre">YOUR NEXT FILM STARTS HERE</p><h1 id="heroTitle">Cinema,<br><i>discovered.</i></h1><p class="hero-description" id="heroDescription">A world of stories, waiting to be found. Search the films you love and find something unexpected.</p>
+<div class="hero-meta" id="heroMeta"><span>LIVE MOVIE DISCOVERY</span><span class="meta-dot"></span><span>TRAILERS & DETAILS</span></div>
+<div class="hero-actions"><button class="button button-primary" id="heroExplore" disabled><span class="button-play">▶</span> Explore film</button><button class="button button-glass" id="heroTrailer" disabled><span>▷</span> Watch trailer</button></div></div>
+<div class="hero-side-note"><span>01</span><span class="side-line"></span><span>STORIES MOVE US</span></div>
+<div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-mark">↓</span><span class="hero-bottom-right">A BETTER WAY TO FIND YOUR NEXT FILM.</span></div></div>
+</section>
+<section class="search-section" id="search"><div class="section-intro"><div><p class="eyebrow">THE SEARCH BEGINS</p><h2>What are we<br><em>watching tonight?</em></h2></div><p class="intro-note">Search the world of cinema.<br>Find your next favourite.</p></div>
+<form class="search-box" id="searchForm"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" autocomplete="off" placeholder="Search a title, a story, a feeling…" aria-label="Search movies"><button type="submit" class="search-submit">SEARCH <span>↗</span></button></form>
+<div class="filter-row"><span class="filter-caption">BROWSE BY MOOD</span><div class="filters"><button class="filter-chip selected" data-filter="All">Everything</button><button class="filter-chip" data-filter="Action">Action</button><button class="filter-chip" data-filter="Adventure">Adventure</button><button class="filter-chip" data-filter="Drama">Drama</button><button class="filter-chip" data-filter="Science Fiction">Sci-fi</button><button class="filter-chip" data-filter="Thriller">Thriller</button><button class="filter-chip" data-filter="Animation">Animation</button></div></div></section>
+<section class="catalogue" id="trending"><div class="catalogue-heading"><div><p class="eyebrow" id="catalogueEyebrow">FRESH FROM THE BIG SCREEN</p><h2 id="catalogueTitle">Trending <em>now.</em></h2></div><span class="catalogue-count" id="resultCount">DISCOVER WHAT'S MOVING</span></div>
+<div class="movie-grid" id="movieGrid" aria-live="polite"></div><div class="empty-state hidden" id="emptyState"><span class="empty-symbol">⌕</span><h3>No films found.</h3><p>Try another title or search for something different.</p></div>
+</section>
+<section class="manifesto" id="collections"><div class="manifesto-image" aria-hidden="true"></div><div class="manifesto-content"><p class="eyebrow">MORE THAN A MOVIE NIGHT</p><h2>Find the story.<br><em>Feel everything.</em></h2><p>From the films everyone is talking about to the hidden gems you haven't met yet. Your next great watch is out there.</p><a href="#search" class="manifesto-link">Explore the catalogue <span>↗</span></a></div><div class="manifesto-stamp">CINAM<br><span>FILM CULTURE</span></div></section>
+</main>
+<footer class="footer"><a class="brand" href="#home"><span class="brand-symbol">C<span>.</span></span><span class="brand-name">CINAM<span>HUB</span></span></a><span class="footer-note">A little closer to the films you love.</span><span class="footer-copy">© 2026 CINAM HUB</span></footer>
+<div class="modal-backdrop hidden" id="movieModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="detail-modal"><button class="modal-close" aria-label="Close">×</button><div class="modal-art" id="modalArt"></div><div class="modal-body"><p class="eyebrow" id="modalGenre">FILM DETAILS</p><h2 id="modalTitle"></h2><div class="modal-meta" id="modalMeta"></div><p class="modal-description" id="modalDescription"></p><div class="modal-actions"><button class="button button-primary" id="modalTrailer">▷ Watch trailer</button><button class="button button-glass" id="modalDownload">Find on OmniSave ↗</button></div><p class="modal-note">OmniSave opens separately. Only download films you are authorised to save.</p></div></div></div>
+<div class="modal-backdrop hidden" id="trailerModal" role="dialog" aria-modal="true" aria-label="Movie trailer"><div class="trailer-dialog"><button class="modal-close trailer-close" aria-label="Close">×</button><div class="video-wrap"><iframe id="trailerFrame" title="YouTube movie trailer" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="youtube-fallback" id="youtubeFallback" href="#" target="_blank" rel="noopener">Trailer not playing? Open on YouTube ↗</a></div></div>
+<div class="toast" id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
